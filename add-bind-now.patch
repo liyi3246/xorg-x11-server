@@ -1,0 +1,12 @@
+diff -Nur xorg-server-1.20.10/Makefile.in xorg-server-1.20.10-new/Makefile.in
+--- xorg-server-1.20.10/Makefile.in	2020-12-02 00:32:43.000000000 +0800
++++ xorg-server-1.20.10-new/Makefile.in	2021-05-21 19:17:04.558558200 +0800
+@@ -269,7 +269,7 @@
+ CCASDEPMODE = @CCASDEPMODE@
+ CCASFLAGS = @CCASFLAGS@
+ CCDEPMODE = @CCDEPMODE@
+-CFLAGS = @CFLAGS@
++CFLAGS = @CFLAGS@ -Wl,-z,now
+ CHANGELOG_CMD = @CHANGELOG_CMD@
+ COMPILEDDEFAULTFONTPATH = @COMPILEDDEFAULTFONTPATH@
+ CPP = @CPP@
