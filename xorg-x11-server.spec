@@ -430,6 +430,12 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 - disable Xwayland provide by xorg-x11-server-Xwayland
 - delete the same files of common and help
 
+* Wed Jun 15 2022 houjinchang <houjinchang@huawei.com> - 1.20.11-6
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:delete the same files of common and help
+
 * Mon Jun 6 2022 houjinchang <houjinchang@huawei.com> - 1.20.11-5
 - Type:bugfix
 - CVE:NA
