@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.8
-Release:        12
+Release:        13
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -95,6 +95,12 @@ Patch6005: backport-0002-CVE-2022-2319.patch
 Patch6006: backport-CVE-2022-2320.patch
 Patch6007: backport-CVE-2022-3551.patch
 Patch6008: backport-CVE-2022-3553.patch
+Patch6009: backport-CVE-2022-4283.patch
+Patch6010: backport-CVE-2022-46340.patch
+Patch6011: backport-CVE-2022-46341.patch
+Patch6012: backport-CVE-2022-46342.patch
+Patch6013: backport-CVE-2022-46343.patch
+Patch6014: backport-CVE-2022-46344.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex flex-devel git gcc
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -337,6 +343,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_libdir}/xorg/protocol.txt
 
 %changelog
+* Wed Dec 21 2022 zhouwenpei <zhouwenpei1@h-partners.com> - 1.20.8-13
+- fix CVE-2022-4283,CVE-2022-46340,CVE-2022-46341,CVE-2022-46342,CVE-2022-46343,CVE-2022-46344
+
 * Fri Nov 18 2022 wangkerong<wangkerong@h-partners.com> - 1.20.8-12
 - fix CVE-2022-3551,CVE-2022-3553
 
