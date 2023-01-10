@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.8
-Release:        15
+Release:        16
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -95,12 +95,14 @@ Patch6005: backport-0002-CVE-2022-2319.patch
 Patch6006: backport-CVE-2022-2320.patch
 Patch6007: backport-CVE-2022-3551.patch
 Patch6008: backport-CVE-2022-3553.patch
-Patch6009: backport-CVE-2022-4283.patch
-Patch6010: backport-CVE-2022-46340.patch
+Patch6009: backport-0001-CVE-2022-46340.patch
+Patch6010: backport-0002-CVE-2022-46340.patch
 Patch6011: backport-CVE-2022-46341.patch
 Patch6012: backport-CVE-2022-46342.patch
 Patch6013: backport-CVE-2022-46343.patch
-Patch6014: backport-CVE-2022-46344.patch
+Patch6014: backport-Xi-return-an-error-from-XI-property-changes-if-verification-failed.patch
+Patch6015: backport-CVE-2022-46344.patch
+Patch6016: backport-CVE-2022-4283.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex flex-devel git gcc
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -343,7 +345,10 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_libdir}/xorg/protocol.txt
 
 %changelog
-* Thu Jan 05 2023 zhouwenpei <zhouwenpei1@h-partners.com> - 1.20.8-14
+* Tue Jan 10 2023 zhouwenpei <zhouwenpei1@h-partners.com> -1.20.8-16
+- add missing patches
+
+* Thu Jan 05 2023 zhouwenpei <zhouwenpei1@h-partners.com> - 1.20.8-15
 - Fix openEuler hard code problem
 - use -git instead of .git as the filename, to avoid .git ignore
 - Fix changelog date
