@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        15
+Release:        16
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -102,6 +102,7 @@ Patch6015: backport-CVE-2022-46343.patch
 Patch6016: backport-Xi-return-an-error-from-XI-property-changes-if-verification-failed.patch
 Patch6017: backport-CVE-2022-46344.patch
 Patch6018: backport-CVE-2022-4283.patch
+Patch6019: backport-CVE-2023-0494.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -445,6 +446,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Fri Feb 17 2023 liweiganga <liweiganga@uniontech.com> -1.20.11-16
+- fix CVE-2023-0494
+
 * Tue Jan 10 2023 zhouwenpei <zhouwenpei1@h-partners.com> -1.20.11-15
 - add missing patches
 
