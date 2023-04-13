@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.8
-Release:        17
+Release:        18
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -104,6 +104,7 @@ Patch6014: backport-Xi-return-an-error-from-XI-property-changes-if-verification-
 Patch6015: backport-CVE-2022-46344.patch
 Patch6016: backport-CVE-2022-4283.patch
 Patch6017: backport-CVE-2023-0494.patch
+Patch6018: backport-CVE-2023-1393.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex flex-devel git gcc
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -346,6 +347,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_libdir}/xorg/protocol.txt
 
 %changelog
+* Thu Apr 13 2023 liweiganga <liweiganga@uniontech.com> -1.20.8-18
+- fix CVE-2023-1393
+
 * Fri Feb 17 2023 liweiganga <liweiganga@uniontech.com> -1.20.8-17
 - fix CVE-2023-0494
 
