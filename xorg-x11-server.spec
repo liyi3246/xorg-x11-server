@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        19
+Release:        20
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -104,6 +104,7 @@ Patch6017: backport-CVE-2022-46344.patch
 Patch6018: backport-CVE-2022-4283.patch
 Patch6019: backport-CVE-2023-0494.patch
 Patch6020: backport-CVE-2023-1393.patch
+Patch6021: backport-CVE-2022-3550.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -444,6 +445,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Fri May 26 2023 leeffo <liweiganga@uniontech.com> - 1.20.11-20
+- fix CVE-2022-3550
+
 * Mon Apr 24 2023 panchenbo <panchenbo@kylinsec.com.cn> - 1.20.11-19
 - fix sw_64 build error and changelog error
 
