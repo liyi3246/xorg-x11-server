@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        24
+Release:        25
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -111,6 +111,15 @@ Patch6023: backport-CVE-2023-5367.patch
 Patch6024: backport-CVE-2023-5380.patch
 Patch6025: backport-CVE-2023-6478.patch
 Patch6026: backport-CVE-2023-6377.patch
+Patch6027: backport-CVE-2024-21885.patch
+Patch6028: backport-0001-CVE-2024-21886.patch
+Patch6029: backport-0002-CVE-2024-21886.patch
+Patch6030: backport-CVE-2024-0408.patch
+Patch6031: backport-CVE-2024-0409.patch
+Patch6032: backport-CVE-2023-6816.patch
+Patch6033: backport-0001-CVE-2024-0229.patch
+Patch6034: backport-0002-CVE-2024-0229.patch
+Patch6035: backport-0003-CVE-2024-0229.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -452,6 +461,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Thu Jan 18 2024 zhouwenpei <zhouwenpei1@h-partners.com> -1.20.11-25
+- fix CVE-2024-21885,CVE-2024-21886,CVE-2024-0408,CVE-2024-0409,CVE-2024-6816,CVE-2024-0229
+
 * Fri Dec 15 2023 zhangpan <zhangpan103@h-partners.com> -1.20.11-24
 - fix CVE-2023-6478 CVE-2023-6377
 
