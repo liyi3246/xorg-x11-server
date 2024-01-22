@@ -324,7 +324,7 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %config %attr(0644,root,root) %{_sysconfdir}/pam.d/xserver
 %{_bindir}/*
 %{_libexecdir}/Xorg
-%attr(4755,root,root) %{_libexecdir}/Xorg.wrap
+%attr(0755,root,root) %{_libexecdir}/Xorg.wrap
 %{_libdir}/xorg/modules/drivers/modesetting_drv.so
 %{_libdir}/xorg/modules/extensions/libglx.so
 %dir %{_libdir}/xorg/modules/input
