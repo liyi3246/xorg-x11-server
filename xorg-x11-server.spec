@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        25
+Release:        26
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -90,9 +90,7 @@ Patch6005: backport-0001-CVE-2022-2319.patch
 Patch6006: backport-0002-CVE-2022-2319.patch
 Patch6007: backport-CVE-2022-2320.patch
 Patch6008: backport-CVE-2022-3551.patch
-%ifarch sw_64
 Patch6009: xorg-server-1.20.11-sw.patch
-%endif
 Patch6010: backport-CVE-2022-3553.patch
 Patch6011: backport-0001-CVE-2022-46340.patch
 Patch6012: backport-0002-CVE-2022-46340.patch
@@ -459,6 +457,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Mon Jan 29 2024 yangchenguang <yangchenguang@kylinsec.com.cn> - 1.20.11-26
+- Modify sw_64 patch to use all arch
+
 * Thu Jan 18 2024 zhouwenpei <zhouwenpei1@h-partners.com> -1.20.11-25
 - fix CVE-2024-21885,CVE-2024-21886,CVE-2024-0408,CVE-2024-0409,CVE-2024-6816,CVE-2024-0229
 
