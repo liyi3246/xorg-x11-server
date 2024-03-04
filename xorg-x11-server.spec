@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.8
-Release:        24
+Release:        25
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -362,8 +362,11 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_libdir}/xorg/protocol.txt
 
 %changelog
+* Wed Feb 28 2024 zhangliangpengkun<zhangliangpengkun@xfusion.com> - 1.20.8-25
+- fix changelog.The CVE should be CVE-2023-6816.
+
 * Thu Jan 18 2024 zhouwenpei <zhouwenpei1@h-partners.com> -1.20.8-24
-- fix CVE-2024-21885,CVE-2024-21886,CVE-2024-0408,CVE-2024-0409,CVE-2024-6816,CVE-2024-0229
+- fix CVE-2024-21885,CVE-2024-21886,CVE-2024-0408,CVE-2024-0409,CVE-2023-6816,CVE-2024-0229
 
 * Fri Dec 15 2023 zhangpan <zhangpan103@h-partners.com> -1.20.8-23
 - fix CVE-2023-6478 CVE-2023-6377
