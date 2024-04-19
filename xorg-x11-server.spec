@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        29
+Release:        30
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -123,6 +123,7 @@ Patch6037: backport-CVE-2024-31080.patch
 Patch6038: backport-CVE-2024-31081.patch
 Patch6039: backport-CVE-2024-31082.patch
 Patch6040: backport-CVE-2024-31083.patch
+Patch6041: backport-render-Avoid-possible-double-free-in-ProcRenderAddGl.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -464,6 +465,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Wed Apr 17 2024 yanglu <yanglu72@h-partners.com> -1.20.11-30
+- fix regression caused by the fix for CVE-2024-31083
+
 * Sun Apr 7 2024 yanglu <yanglu72@h-partners.com> -1.20.11-29
 - fix CVE-2024-31080 CVE-2024-31081 CVE-2024-31082 CVE-2024-31083
 
