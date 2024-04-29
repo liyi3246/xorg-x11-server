@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        30
+Release:        31
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -122,6 +122,8 @@ Patch6038: backport-CVE-2024-31081.patch
 Patch6039: backport-CVE-2024-31082.patch
 Patch6040: backport-CVE-2024-31083.patch
 Patch6041: backport-render-Avoid-possible-double-free-in-ProcRenderAddGl.patch
+Patch6042: backport-dix-Fix-use-after-free-in-input-device-shutdown.patch
+Patch6043: backport-dix-fix-valuator-copy-paste-error-in-the-DeviceState.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -463,6 +465,13 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Fri Apr 26 2024 yanglu <yanglu72@h-partners.com> -1.20.11-31
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix regression caused by the fix for CVE-2024-0229 
+       fix use after free related to CVE-2024-21886
+
 * Wed Apr 17 2024 yanglu <yanglu72@h-partners.com> -1.20.11-30
 - fix regression caused by the fix for CVE-2024-31083
 
