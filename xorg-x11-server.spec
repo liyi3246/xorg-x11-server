@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.8
-Release:        28
+Release:        29
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -86,6 +86,9 @@ Patch0034: backport-CVE-2020-25712.patch
 Patch0035: backport-CVE-2020-14360.patch
 Patch0036: backport-CVE-2020-14347.patch
 Patch0037: backport-CVE-2021-3472.patch
+
+Patch0100: 0025-phytium-xfree86-Fixed-display-error-for-ps23xx-when-.patch
+
 Patch6000: backport-CVE-2021-4008.patch
 Patch6001: backport-CVE-2021-4009.patch
 Patch6002: backport-CVE-2021-4010.patch
@@ -369,6 +372,12 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_libdir}/xorg/protocol.txt
 
 %changelog
+* Thu May 30 2024 shuaijiakun <shuaijiakun1288@phytium.com.cn> -1.20.8-29
+- Type:feature
+- CVE:NA
+- SUG:NA
+- DESC:fix display error for ps23xx when using ast and pe2201 bmc card.
+
 * Fri Apr 26 2024 yanglu <yanglu72@h-partners.com> -1.20.8-28
 - Type:bugfix
 - CVE:NA
