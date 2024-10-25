@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        32
+Release:        33
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -377,12 +377,9 @@ find . -type f | egrep '.*\.(c|h|am|ac|inc|m4|h.in|pc.in|man.pre|pl|txt)$' |
 xargs tar cf - | (cd %{inst_srcdir} && tar xf -)
 find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 
-{
-%delete_la
 %ifnarch %{ix86} x86_64 sw_64
     rm -f %{buildroot}/%{_libdir}/xorg/modules/lib{int10,vbe}.so
 %endif
-}
 
 %files common
 %doc COPYING
@@ -468,6 +465,12 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Fri Oct 25 2024 lingsheng <lingsheng1@h-partners.com> - 1.20.11-33
+- Type:bugfix
+- CVE:NA
+- SUG:NA
+- DESC:fix x86_64 build
+
 * Thu May 30 2024 shuaijiakun <shuaijiakun1288@phytium.com.cn> -1.20.11-32
 - Type:feature
 - CVE:NA
