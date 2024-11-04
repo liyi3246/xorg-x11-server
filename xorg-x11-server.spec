@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        33
+Release:        34
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -128,6 +128,7 @@ Patch6043: backport-dix-fix-valuator-copy-paste-error-in-the-DeviceState.patch
 Patch6044: backport-0001-CVE-2023-5574.patch
 Patch6045: backport-0002-CVE-2023-5574.patch
 Patch6046: backport-0003-CVE-2023-5574.patch
+Patch6047: backport-CVE-2024-9632.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -469,6 +470,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Mon Nov 04 2024 wangkai <13474090681@163.com> - 1.20.11-34
+- Fix CVE-2024-9632
+
 * Thu Oct 24 2024 lingsheng <lingsheng1@h-partners.com> - 1.20.11-33
 - Type:CVE
 - CVE:CVE-2023-5574
