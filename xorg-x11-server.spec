@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        36
+Release:        37
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -148,7 +148,7 @@ BuildRequires:  xorg-x11-font-utils >= 7.2 libselinux-devel >= 2.0.86
 BuildRequires:  libxshmfence-devel >= 1.1 pixman-devel >= 0.30.0 libdrm-devel >= 2.4.0  
 BuildRequires:  mesa-libGL-devel >= 9.2 libpciaccess-devel >= 0.13.1
 BuildRequires:  wayland-devel wayland-protocols-devel egl-wayland-devel 
-BuildRequires:  xorg-x11-xkb-utils xkeyboard-config
+BuildRequires:  pkgconfig(xkbcomp) xkeyboard-config
 
 %ifarch aarch64 %{arm} x86_64 sw_64
 BuildRequires:  libunwind-devel
@@ -470,6 +470,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Sat Dec 07 2024 Funda Wang <fundawang@yeah.net> - 1.20.11-37
+- change to correct buildrequires
+
 * Mon Nov 25 2024 lingsheng <lingsheng1@h-partners.com> - 1.20.11-36
 - xfree86: fbdevhw: fix pci detection on recent Linux
 
