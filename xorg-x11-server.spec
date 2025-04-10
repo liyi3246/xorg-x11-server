@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        36
+Release:        38
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -80,6 +80,7 @@ Patch0028: 0024-xwayland-Remove-unnecessary-xwl_window_is_toplevel-c.patch
 Patch0100: 0001-Fix-the-crash-in-shadowUpdatePacked-because-of-memcp.patch
 Patch0101: 0002-present-Crash-in-present_scmd_get_crtc-and-present_flush.patch
 Patch0102: 0025-phytium-xfree86-Fixed-display-error-for-ps23xx-when-.patch
+Patch0103: 0001-modesetting-use-sw_cursor-when-match-phytium-bmc-car.patch
 
 Patch0029: xorg-s11-server-CVE-2018-20839.patch
 Patch6000: backport-CVE-2021-4008.patch
@@ -132,7 +133,6 @@ Patch6045: backport-0002-CVE-2023-5574.patch
 Patch6046: backport-0003-CVE-2023-5574.patch
 Patch6047: backport-CVE-2024-9632.patch
 Patch6048: backport-xfree86-fbdevhw-fix-pci-detection-on-recent-Linux.patch
-
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
 BuildRequires:  xorg-x11-font-utils systemd-devel 
@@ -473,6 +473,12 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Thu Apr 10 2025 xuyan<xuyan1481@phytium.com.cn> - 1.20.11-38
+- Type:feature
+- CVE:NA
+- SUG:NA
+- DESC:modesetting-use-sw_cursor-when-match-phytium-bmc-car
+
 * Fri Mar 07 2025 mahailiang <mahailiang@uniontech.com> - 1.20.11-36
 - fix sw_64 build error
 
