@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        34
+Release:        35
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -129,6 +129,14 @@ Patch6044: backport-0001-CVE-2023-5574.patch
 Patch6045: backport-0002-CVE-2023-5574.patch
 Patch6046: backport-0003-CVE-2023-5574.patch
 Patch6047: backport-CVE-2024-9632.patch
+Patch6049: backport-CVE-2025-26594.patch
+Patch6050: backport-CVE-2025-26595.patch
+Patch6051: backport-CVE-2025-26596.patch
+Patch6052: backport-CVE-2025-26597.patch
+Patch6053: backport-CVE-2025-26598.patch
+Patch6054: backport-CVE-2025-26599.patch
+Patch6055: backport-CVE-2025-26600.patch
+Patch6056: backport-CVE-2025-26601.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -470,6 +478,11 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Thu Feb 27 2025 Funda Wang <fundawang@yeah.net> - 1.20.11-35
+- fix CVE-2025-26594, CVE-2025-26595, CVE-2025-26596,
+  CVE-2025-26597, CVE-2025-26598, CVE-2025-26599
+  CVE-2025-26600, CVE-2025-26601
+
 * Mon Nov 04 2024 wangkai <13474090681@163.com> - 1.20.11-34
 - Fix CVE-2024-9632
 
