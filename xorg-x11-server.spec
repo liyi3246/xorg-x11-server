@@ -15,12 +15,12 @@
 %global pkgname xorg-server
 
 Name:           xorg-x11-server
-Version:        1.20.11
-Release:        38
+Version:        1.20.14
+Release:        1
 Summary:        X.Org X11 X server
-License:        MIT and GPLv2
+License:        MIT and GPL-3.0-or-later
 URL:            https://www.x.org
-Source0:        https://www.x.org/pub/individual/xserver/xorg-server-%{version}.tar.bz2
+Source0:        https://www.x.org/releases/individual/xserver/xorg-server-%{version}.tar.xz
 Source1:        gitignore
 Source4:        10-quirks.conf
 Source10:       xserver.pamd
@@ -82,10 +82,6 @@ Patch0101: 0002-present-Crash-in-present_scmd_get_crtc-and-present_flush.patch
 Patch0102: 0025-phytium-xfree86-Fixed-display-error-for-ps23xx-when-.patch
 
 Patch0029: xorg-s11-server-CVE-2018-20839.patch
-Patch6000: backport-CVE-2021-4008.patch
-Patch6001: backport-CVE-2021-4009.patch
-Patch6002: backport-CVE-2021-4010.patch
-Patch6003: backport-CVE-2021-4011.patch
 Patch6004: backport-rename-bool-to-boolean.patch
 Patch6005: backport-0001-CVE-2022-2319.patch
 Patch6006: backport-0002-CVE-2022-2319.patch
@@ -132,23 +128,99 @@ Patch6045: backport-0002-CVE-2023-5574.patch
 Patch6046: backport-0003-CVE-2023-5574.patch
 Patch6047: backport-CVE-2024-9632.patch
 Patch6048: backport-xfree86-fbdevhw-fix-pci-detection-on-recent-Linux.patch
+Patch6049: backport-CVE-2025-26594.patch
+Patch6050: backport-CVE-2025-26595.patch
+Patch6051: backport-CVE-2025-26596.patch
+Patch6052: backport-CVE-2025-26597.patch
+Patch6053: backport-CVE-2025-26598.patch
+Patch6054: backport-CVE-2025-26599.patch
+Patch6055: backport-CVE-2025-26600.patch
+Patch6056: backport-CVE-2025-26601.patch
 
-BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
-BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
-BuildRequires:  xorg-x11-font-utils systemd-devel 
-BuildRequires:  libXfont2-devel libXau-devel libxkbfile-devel libXres-devel
-BuildRequires:  libfontenc-devel libXtst-devel libXdmcp-devel libX11-devel libXext-devel
-BuildRequires:  libXinerama-devel libXt-devel libdmx-devel libXmu-devel libXrender-devel
-BuildRequires:  libXi-devel libXpm-devel libXaw-devel libXfixes-devel libepoxy-devel libXv-devel 
-BuildRequires:  openssl-devel kernel-headers
-BuildRequires:  mesa-libEGL-devel mesa-libgbm-devel libudev-devel xcb-util-devel 
-BuildRequires:  xcb-util-image-devel xcb-util-wm-devel xcb-util-keysyms-devel xcb-util-renderutil-devel 
-BuildRequires:  xorg-x11-xtrans-devel >= 1.3.2 xorg-x11-util-macros >= 1.17 xorg-x11-proto-devel >= 7.7  
-BuildRequires:  xorg-x11-font-utils >= 7.2 libselinux-devel >= 2.0.86 
-BuildRequires:  libxshmfence-devel >= 1.1 pixman-devel >= 0.30.0 libdrm-devel >= 2.4.0  
-BuildRequires:  mesa-libGL-devel >= 9.2 libpciaccess-devel >= 0.13.1
-BuildRequires:  wayland-devel wayland-protocols-devel egl-wayland-devel 
-BuildRequires:  pkgconfig(xkbcomp) xkeyboard-config
+BuildRequires: autoconf automake libtool
+BuildRequires: bison flex
+BuildRequires: pkgconfig(bigreqsproto) >= 1.1.0
+BuildRequires: pkgconfig(compositeproto) >= 0.4
+BuildRequires: pkgconfig(damageproto) >= 1.1
+BuildRequires: pkgconfig(dbus-1) >= 1.0
+BuildRequires: pkgconfig(dmx) >= 1.0.99.1
+BuildRequires: pkgconfig(dmxproto) >= 2.2.99.1
+BuildRequires: pkgconfig(dri) >= 7.8.0
+BuildRequires: pkgconfig(dri2proto) >= 2.8
+BuildRequires: pkgconfig(dri3proto) >= 1.2
+BuildRequires: pkgconfig(fontutil) >= 1.1
+BuildRequires: pkgconfig(egl)
+BuildRequires: pkgconfig(epoxy)
+BuildRequires: pkgconfig(fixesproto) >= 5.0
+BuildRequires: pkgconfig(fontsproto) >= 2.1.3
+BuildRequires: pkgconfig(gbm) >= 10.2.0
+BuildRequires: pkgconfig(gl) >= 1.2
+BuildRequires: pkgconfig(glproto) >= 1.4.17
+BuildRequires: pkgconfig(inputproto) >= 2.3
+BuildRequires: pkgconfig(kbproto) >= 1.0.3
+BuildRequires: pkgconfig(libdrm) >= 2.4.89
+BuildRequires: pkgconfig(libselinux) >= 2.0.86
+BuildRequires: pkgconfig(libsystemd) >= 209
+BuildRequires: pkgconfig(libudev) >= 143
+BuildRequires: pkgconfig(openssl)
+BuildRequires: pkgconfig(pciaccess) >= 0.12.901
+BuildRequires: pkgconfig(pixman-1) >= 0.27.2
+BuildRequires: pkgconfig(presentproto) >= 1.1
+BuildRequires: pkgconfig(randrproto) >= 1.6.0
+BuildRequires: pkgconfig(recordproto) >= 1.13.99.1
+BuildRequires: pkgconfig(renderproto) >= 0.11
+BuildRequires: pkgconfig(resourceproto) >= 1.2.0
+BuildRequires: pkgconfig(scrnsaverproto) >= 1.1
+BuildRequires: pkgconfig(videoproto)
+BuildRequires: pkgconfig(wayland-client) >= 1.3.0
+BuildRequires: pkgconfig(wayland-eglstream-protocols) >= 1.0.2
+BuildRequires: pkgconfig(wayland-protocols) >= 1.10
+BuildRequires: pkgconfig(x11) >= 1.6
+BuildRequires: pkgconfig(x11-xcb)
+BuildRequires: pkgconfig(xau)
+BuildRequires: pkgconfig(xaw7)
+BuildRequires: pkgconfig(xcb)
+BuildRequires: pkgconfig(xcb-aux)
+BuildRequires: pkgconfig(xcb-glx)
+BuildRequires: pkgconfig(xcb-icccm)
+BuildRequires: pkgconfig(xcb-image)
+BuildRequires: pkgconfig(xcb-keysyms)
+BuildRequires: pkgconfig(xcb-randr)
+BuildRequires: pkgconfig(xcb-render)
+BuildRequires: pkgconfig(xcb-renderutil)
+BuildRequires: pkgconfig(xcb-shape)
+BuildRequires: pkgconfig(xcb-shm) >= 1.9.3
+BuildRequires: pkgconfig(xcb-xinput)
+BuildRequires: pkgconfig(xcb-xf86dri) > 1.6
+BuildRequires: pkgconfig(xcb-xkb)
+BuildRequires: pkgconfig(xcb-xv)
+BuildRequires: pkgconfig(xcmiscproto) >= 1.2.0
+BuildRequires: pkgconfig(xdmcp)
+BuildRequires: pkgconfig(xext) >= 1.0.99.4
+BuildRequires: pkgconfig(xextproto) >= 7.2.99.901
+BuildRequires: pkgconfig(xf86bigfontproto) >= 1.2.0
+BuildRequires: pkgconfig(xf86dgaproto) >= 2.0.99.1
+BuildRequires: pkgconfig(xf86driproto) >= 2.1.0
+BuildRequires: pkgconfig(xf86vidmodeproto) >= 2.2.99.1
+BuildRequires: pkgconfig(xfixes)
+BuildRequires: pkgconfig(xfont2) >= 2.0.0
+BuildRequires: pkgconfig(xi) >= 1.2.99.1
+BuildRequires: pkgconfig(xineramaproto)
+BuildRequires: pkgconfig(xkbcomp)
+BuildRequires: pkgconfig(xkbfile)
+BuildRequires: pkgconfig(xmu)
+BuildRequires: pkgconfig(xmuu)
+BuildRequires: pkgconfig(xorg-macros) >= 1.14
+BuildRequires: pkgconfig(xpm)
+BuildRequires: pkgconfig(xproto) >= 7.0.31
+BuildRequires: pkgconfig(xrender)
+BuildRequires: pkgconfig(xres)
+BuildRequires: pkgconfig(xshmfence) >= 1.1
+BuildRequires: pkgconfig(xt)
+BuildRequires: pkgconfig(xtrans) >= 1.3.5
+BuildRequires: pkgconfig(xtst) >= 1.0.99.2
+BuildRequires: audit-libs-devel
+BuildRequires: systemtap-sdt-devel
 
 %ifarch aarch64 %{arm} x86_64 sw_64
 BuildRequires:  libunwind-devel
@@ -218,7 +290,7 @@ application for Xdmx would be to unify a 4 by 4 grid of 1280x1024 displays
 %package Xvfb
 Summary: A X Windows System virtual framebuffer X server
 # xvfb-run is GPLv2, rest is MIT
-License: MIT and GPLv2
+License: MIT and GPL-2.0-only
 Requires: xorg-x11-server-common >= %{version}-%{release}
 # required for xvfb-run
 Requires: xorg-x11-xauth
@@ -248,8 +320,7 @@ Render and Composite.
 
 %package        devel
 Summary:        SDK for X server driver module development
-Requires:       xorg-x11-util-macros xorg-x11-proto-devel libXfont2-devel
-Requires:       pkgconfig pixman-devel libpciaccess-devel
+Requires:       xorg-x11-util-macros libXfont2-devel
 Provides:       xorg-x11-server-static
 Obsoletes:      xorg-x11-glamor-devel < %{version}-%{release}
 Provides:       xorg-x11-glamor-devel = %{version}-%{release}
@@ -309,7 +380,7 @@ export CFLAGS="$RPM_OPT_FLAGS -specs=/usr/lib/rpm/generic-hardened-cc1"
 
 %global xservers --enable-xvfb --enable-xnest %{kdrive} --enable-xorg
 %global default_font_path "catalogue:/etc/X11/fontpath.d,built-ins"
-%global kdrive --enable-kdrive --enable-xephyr --disable-xfake --disable-xfbdev
+%global kdrive --enable-kdrive --enable-xephyr
 %global bodhi_flags --with-vendor-name="%{_vendor} Project"
 %global dri_flags --enable-dri --enable-dri2 --enable-dri3 --enable-suid-wrapper --enable-glamor
 
@@ -458,18 +529,22 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{xserver_source_dir}
 
 %files devel
-%defattr(-,root,root)
 %{_bindir}/xserver-sdk-abi-requires
 %{_libdir}/pkgconfig/xorg-server.pc
 %{_includedir}/xorg/*.h
 %{_datadir}/aclocal/xorg-server.m4
 
 %files help
-%defattr(-,root,root)
 %doc ChangeLog README.md
 %{_mandir}/man*/*
 
 %changelog
+* Sun Mar 09 2025 Funda Wang <fundawang@yeah.net> - 1.20.14-1
+- update to 1.20.14
+- fix CVE-2025-26594, CVE-2025-26595, CVE-2025-26596,
+  CVE-2025-26597, CVE-2025-26598, CVE-2025-26599
+  CVE-2025-26600, CVE-2025-26601
+
 * Fri Mar 07 2025 mahailiang <mahailiang@uniontech.com> - 1.20.11-38
 - fix sw_64 build error
 
