@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        37
+Release:        38
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -481,6 +481,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Tue Apr 22 2025 Funda Wang <fundawang@yeah.net> - 1.20.11-38
+- add missing patches regarding CVE-2025-26594, CVE-2025-26599, CVE-2025-26601
+
 * Sun Mar 09 2025 Funda Wang <fundawang@yeah.net> - 1.20.11-37
 - fix CVE-2025-26594, CVE-2025-26595, CVE-2025-26596,
   CVE-2025-26597, CVE-2025-26598, CVE-2025-26599
