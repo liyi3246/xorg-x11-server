@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        37
+Release:        38
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -137,7 +137,8 @@ Patch6053: backport-CVE-2025-26598.patch
 Patch6054: backport-CVE-2025-26599.patch
 Patch6055: backport-CVE-2025-26600.patch
 Patch6056: backport-CVE-2025-26601.patch
-Patch6057: backport-CVE-2025-49175.patch
+Patch6057: backport-CVE-2025-49178.patch
+Patch6058: backport-CVE-2025-49175.patch
 
 BuildRequires:  audit-libs-devel autoconf automake bison dbus-devel flex git gcc 
 BuildRequires:  systemtap-sdt-devel libtool pkgconfig 
@@ -479,8 +480,11 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
-* Thu Jun 19 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-37
+* Thu Jul 03 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-38
 - Fix CVE-2025-49175
+
+* Web Jul 02 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-37
+- Fix CVE-2025-49178
 
 * Tue Apr 22 2025 Funda Wang <fundawang@yeah.net> - 1.20.11-36
 - add missing patches regarding CVE-2025-26594, CVE-2025-26599, CVE-2025-26601
