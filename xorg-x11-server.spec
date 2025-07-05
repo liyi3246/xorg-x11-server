@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        38
+Release:        39
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -129,6 +129,7 @@ Patch6044: backport-0001-CVE-2023-5574.patch
 Patch6045: backport-0002-CVE-2023-5574.patch
 Patch6046: backport-0003-CVE-2023-5574.patch
 Patch6047: backport-CVE-2024-9632.patch
+Patch6048: backport-xfree86-fbdevhw-fix-pci-detection-on-recent-Linux.patch
 Patch6049: backport-CVE-2025-26594.patch
 Patch6050: backport-CVE-2025-26595.patch
 Patch6051: backport-CVE-2025-26596.patch
@@ -480,6 +481,9 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Sat Jul 05 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-39
+- add backport-xfree86-fbdevhw-fix-pci-detection-on-recent-Linux.patch
+
 * Thu Jul 03 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-38
 - Fix CVE-2025-49175
 
