@@ -22,7 +22,7 @@ index ef4a314..f9555e4 100644
      return dirty;
  }
  
-+static void align_memcpy(void *dest, void *source, size_t size)
++static void align_memmove(void *dest, void *source, size_t size)
 +{
 +    char *dst1, *dst2, *p, *src, *dst;
 +
@@ -38,7 +38,7 @@ index ef4a314..f9555e4 100644
 +        size--;
 +    };
 +
-+    memcpy(dst1, (char *)src, (size & (~0xf)));
++    memmove(dst1, (char *)src, (size & (~0xf)));
 +
 +    src += (size & (~0xf));
 +    size = (size & 0xf);
@@ -165,9 +165,9 @@ index ef4a314..f9555e4 100644
 +                width -= i;
 +                scr += i;
 +                if ((isFtBMC || isAstBMC) && forceAlign) {
-+                    align_memcpy(win, sha, i * sizeof(FbBits));
++                    align_memmove(win, sha, i * sizeof(FbBits));
 +                } else {
-+                    memcpy(win, sha, i * sizeof(FbBits));
++                    memmove(win, sha, i * sizeof(FbBits));
 +                }
 +                sha += i;
 +            }
