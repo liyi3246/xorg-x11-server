@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        40
+Release:        41
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -483,6 +483,13 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+
+* Thu Jul 24 2025 xuyan <xuyan1481@phytium.com> - 1.20.11-41
+- Type:feature
+- CVE:NA
+- SUG:NA
+- DESC:Fix possible Xorg crashes for ps23xx when using  ast and pe2201 bmc card.
+
 * Mon Jul 21 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-40
 - Fix CVE-2025-49176
 
