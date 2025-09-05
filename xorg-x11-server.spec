@@ -16,7 +16,7 @@
 
 Name:           xorg-x11-server
 Version:        1.20.11
-Release:        39
+Release:        40
 Summary:        X.Org X11 X server
 License:        MIT and GPLv2
 URL:            https://www.x.org
@@ -80,6 +80,7 @@ Patch0028: 0024-xwayland-Remove-unnecessary-xwl_window_is_toplevel-c.patch
 Patch0100: 0001-Fix-the-crash-in-shadowUpdatePacked-because-of-memcp.patch
 Patch0101: 0002-present-Crash-in-present_scmd_get_crtc-and-present_flush.patch
 Patch0102: 0025-phytium-xfree86-Fixed-display-error-for-ps23xx-when-.patch
+Patch0103: 0001-modesetting-use-sw_cursor-when-match-phytium-bmc-car.patch
 
 Patch0029: xorg-s11-server-CVE-2018-20839.patch
 Patch6000: backport-CVE-2021-4008.patch
@@ -482,6 +483,12 @@ find %{inst_srcdir}/hw/xfree86 -name \*.c -delete
 %{_mandir}/man*/*
 
 %changelog
+* Fri Sep 5 2025 xuyan<xuyan1481@phytium.com.cn> - 1.20.11-40
+- Type:feature
+- CVE:NA
+- SUG:NA
+- DESC:modesetting-use-sw_cursor-when-match-phytium-bmc-car
+
 * Fri Jul 25 2025 wangqingzheng <wangqingzheng@kylinos.cn> - 1.20.11-39
 - Fix CVE-2025-49175
 
