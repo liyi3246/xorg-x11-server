@@ -1,0 +1,47 @@
+From 498a7e61b8114b357b590a02dabf4478496838ce Mon Sep 17 00:00:00 2001
+From: xuyan <xuyan1481@phytium.com.cn>
+Date: Wed, 9 Apr 2025 17:46:08 +0800
+Subject: [PATCH]  modesetting use sw_cursor when match phytium bmc card
+ Signed-off-by: Xu Yan <xuyan1481@phytium.com.cn> Signed-off-by: Wang Hao
+ <wanghao1851@phytium.com.cn>
+
+---
+ hw/xfree86/drivers/modesetting/driver.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/hw/xfree86/drivers/modesetting/driver.c b/hw/xfree86/drivers/modesetting/driver.c
+index ef4a314..622dc3b 100644
+--- a/hw/xfree86/drivers/modesetting/driver.c
++++ b/hw/xfree86/drivers/modesetting/driver.c
+@@ -888,6 +888,9 @@ ms_get_drm_master_fd(ScrnInfoPtr pScrn)
+     return TRUE;
+ }
+ 
++#define DRM_PHYTIUM_BMC_DEVICE	0x1
++#define DRM_IOCTL_PHYTIUM_IS_BMC_DEVICE	DRM_IO(DRM_COMMAND_BASE + DRM_PHYTIUM_BMC_DEVICE)
++
+ static Bool
+ PreInit(ScrnInfoPtr pScrn, int flags)
+ {
+@@ -980,10 +983,17 @@ PreInit(ScrnInfoPtr pScrn, int flags)
+     if (!xf86SetDefaultVisual(pScrn, -1))
+         return FALSE;
+ 
+-    if (xf86ReturnOptValBool(ms->drmmode.Options, OPTION_SW_CURSOR, FALSE)) {
++    if (1 == drmIoctl(ms->fd, DRM_IOCTL_PHYTIUM_IS_BMC_DEVICE, NULL) || pScrn->is_gpu) {
+         ms->drmmode.sw_cursor = TRUE;
++        xf86DrvMsg(pScrn->scrnIndex, X_INFO,
++                   "force dev using SWcursor\n");
++    } else {
++        if (xf86ReturnOptValBool(ms->drmmode.Options, OPTION_SW_CURSOR, FALSE)) {
++            ms->drmmode.sw_cursor = TRUE;
++        }
+     }
+ 
++
+     ms->cursor_width = 64;
+     ms->cursor_height = 64;
+     ret = drmGetCap(ms->fd, DRM_CAP_CURSOR_WIDTH, &value);
+-- 
+2.33.0
+
